@@ -1,20 +1,29 @@
-# Project Name: PL-SCR-Sim (2026 Rules Edition)
+# Project Name: PL-SCR-Sim (Premier League Squad Cost Ratio)
 
 ## 1. Vision
-A financial sandbox for Premier League fans to test squad sustainability. The app allows users to simulate compliance with the upcoming 2026 Squad Cost Ratio (SCR) rules by loading real club data and performing "What-If" transfer scenarios.
+A financial sandbox for Premier League fans to analyze and simulate compliance with the 2026-27 Squad Cost Ratio (SCR) rules. This tool focuses strictly on the Premier League's implementation of SCR as the replacement for PSR.
 
-## 2. Data Sources
-The application must parse and prioritize the following local files for its initial state:
-- `ARS_NEW_player_salaries_2025-26.csv`: Contains player wages, transfer fees, and contract details for Arsenal and Newcastle.
-- `club_financials_2023-24.csv`: Contains the baseline revenue and squad cost data for all Premier League teams.
+## 2. Core SCR Calculation Logic
+Following the official Premier League 2026-27 framework:
+**SCR % = (Squad Costs) / (Football-Related Revenue + Net Profit from Player Sales)**
 
-## 3. Core Logic Constraints
-- **UEFA Threshold (70%):** Applicable if the "In Europe" toggle is ON.
-- **Standard Threshold (85%):** Applicable if toggle is OFF.
-- **Amortization:** Must be calculated as `transfer_fee / contract_years`, with a hard cap of 5 years for any new signing.
-- **Academy Sales:** Players with a `transfer_fee` of 0 in the CSV are treated as Academy/Homegrown. Selling them counts as 100% profit toward the revenue denominator.
-- **Staff Costs:** The SCR officially includes the Head Coach's salary. The app should allow a placeholder value for this if not present in the CSV.
+### A. Squad Costs (The Numerator)
+- Player Wages (All contracted players).
+- Head Coach Wages.
+- Agents' Fees.
+- Amortization & Impairment of transfer fees.
 
-## 4. Transfer Sandbox Features
-- **The "What-If" Box:** User enters a player name, fee, and wage.
-- **The "Sell" Trigger:** User selects a player from the loaded CSV list to "realize" their market value and remove their wages from the SCR.
+### B. Revenue Base (The Denominator)
+- **Football-Related Revenue:** Commercial, Matchday, and Broadcasting income.
+- **Net Player Trading:** - Player sales are recognized in full as immediate income.
+  - New player purchases must be amortized over the contract length (Max 5 years).
+  - Note: Academy players have a £0 book value, making their sale "pure profit."
+
+## 3. The Two-Tier Threshold System
+The app must toggle between these two "Green Thresholds":
+- **85% Threshold:** The standard limit for most Premier League clubs.
+- **70% Threshold:** The lower limit for clubs participating in European competitions (as defined by the Premier League's alignment for those specific clubs).
+
+## 4. Sanction Logic (The 30% Buffer)
+- **The Green Threshold (70% or 85%):** Exceeding this triggers a financial "Levy."
+- **The Red Threshold (Green + 30%):** Exceeding this triggers a **Sporting Sanction** (Fixed 6-point deduction + 1 point for every additional £6.5m overspend).

@@ -1,15 +1,33 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { AlertTriangle } from 'lucide-react';
 import { formatCurrency } from '../../lib/utils';
 import { calculateAmortization } from '../../lib/scrEngine';
 
-export default function AddPlayerForm({ onAdd, nameOptions = [], disabled = false }) {
+export default function AddPlayerForm({ onAdd, nameOptions = [], players = [], disabled = false, undoDraft, onUndoConsumed, theme }) {
   const [name, setName] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
   const [wage, setWage] = useState('');
   const [fee, setFee] = useState('');
   const [years, setYears] = useState(5);
+
+  useEffect(() => {
+    if (!undoDraft) return;
+    setName(undoDraft.name || '');
+    setWage(undoDraft.weeklyWage ? String(undoDraft.weeklyWage) : '');
+    setFee(undoDraft.transferFee ? String(undoDraft.transferFee) : '');
+    setYears(undoDraft.contractYears || 5);
+  }, [undoDraft]);
+
+  const normalizedQuery = name.trim().toLowerCase();
+  const filteredOptions = normalizedQuery.length === 0
+    ? []
+    : nameOptions
+        .filter((playerName) => playerName.toLowerCase().includes(normalizedQuery))
+        .slice(0, 8);
+
+  const selectedPlayer = players.find((player) => player.name === name);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -28,12 +46,15 @@ export default function AddPlayerForm({ onAdd, nameOptions = [], disabled = fals
     setWage('');
     setFee('');
     setYears(5);
+    if (onUndoConsumed) {
+      onUndoConsumed();
+    }
   };
 
   const annualAmortization = calculateAmortization(Number(fee), Number(years));
 
   return (
-    <Card>
+    <Card className={theme ? "border-t-4" : undefined} style={theme ? { borderTopColor: theme.primary } : undefined}>
       <CardHeader>
         <CardTitle>Simulate New Signing</CardTitle>
       </CardHeader>
@@ -42,23 +63,50 @@ export default function AddPlayerForm({ onAdd, nameOptions = [], disabled = fals
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="text-sm font-medium">Player Name</label>
-              <select
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
-                disabled={disabled}
-                required
-              >
-                <option value="" disabled>Select a player</option>
-                {nameOptions.map((playerName) => (
-                  <option key={playerName} value={playerName}>
-                    {playerName}
-                  </option>
-                ))}
-              </select>
+              <div className="relative">
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    setIsOpen(true);
+                  }}
+                  onFocus={() => setIsOpen(true)}
+                  onBlur={() => setTimeout(() => setIsOpen(false), 100)}
+                  className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+                  placeholder="Search player"
+                  disabled={disabled}
+                  required
+                />
+                {isOpen && filteredOptions.length > 0 && !disabled && (
+                  <div className="absolute z-10 mt-1 max-h-48 w-full overflow-auto rounded-md border border-slate-200 bg-white shadow-sm">
+                    {filteredOptions.map((playerName) => (
+                      <button
+                        key={playerName}
+                        type="button"
+                        className="w-full px-3 py-2 text-left text-sm hover:bg-slate-100"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => {
+                          setName(playerName);
+                          setIsOpen(false);
+                        }}
+                      >
+                        {playerName}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
             <div>
-              <label className="text-sm font-medium">Weekly Wage (£)</label>
+              <div className="flex items-center gap-2">
+                <label className="text-sm font-medium">Weekly Wage (£)</label>
+                {selectedPlayer && (
+                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                    Current: {formatCurrency(selectedPlayer.weeklyWage)}
+                  </span>
+                )}
+              </div>
               <input
                 type="number"
                 value={wage}
@@ -110,7 +158,14 @@ export default function AddPlayerForm({ onAdd, nameOptions = [], disabled = fals
             </div>
           </div>
 
-          <Button type="submit" className="w-full" disabled={disabled}>Sign Player</Button>
+          <Button
+            type="submit"
+            className="w-full text-white hover:opacity-90"
+            disabled={disabled}
+            style={theme ? { backgroundColor: theme.primary } : undefined}
+          >
+            Sign Player
+          </Button>
         </form>
       </CardContent>
     </Card>
