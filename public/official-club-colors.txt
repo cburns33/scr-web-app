@@ -1,0 +1,20 @@
+Key EPL Team Official Hex Colors:
+Arsenal: Red (#EF0107), Navy Blue (#063672)
+Aston Villa: Claret (#670E36), Sky Blue (#95BFE5), Yellow (#FEE505)
+Chelsea: Blue (#034694), Red (#EE242C), Gold (#DBA111)
+Crystal Palace: Blue (#1B458F), Red (#C4122E), Yellow (#FFD700)
+Everton: Blue (#003399), White (#FFFFFF)
+Leeds United: White (#FFFFFF), Blue (#1D428A), Yellow (#FFCD00)
+Liverpool: Red (#C8102E), Green (#00B2A9), Gold (#F6EB61)
+Manchester City: Sky Blue (#98C5E9), White (#FFFFFF), Navy Blue (#00285E)
+Manchester United: Red (#DA291C), Yellow/Gold (#FBE122)
+Newcastle United: Black (#000000), White (#FFFFFF)
+Tottenham Hotspur: Navy Blue (#001C58), White (#FFFFFF)
+West Ham United: Maroon (#7A263A), Blue (#1BB1E7), Yellow (#F3D459)
+Wolverhampton Wanderers: Old Gold (#FDB913), Black (#231F20) 
+
+Premier League Official Branding Colors:
+Purple Power: #3D195B
+Razzmatazz (Pink): #E90052
+Electric Violet: #963CFF
+White: #FFFFFF 

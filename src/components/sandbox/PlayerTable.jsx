@@ -12,7 +12,10 @@ export default function PlayerTable({ players, onSell, onOpenLineup, lineupDisab
   };
 
   return (
-    <Card className="overflow-hidden">
+    <Card
+      className={theme ? "overflow-hidden border-t-4" : "overflow-hidden"}
+      style={theme ? { borderTopColor: theme.primary } : undefined}
+    >
       <CardHeader>
         <div className="flex items-center justify-between gap-3">
           <CardTitle>Squad Roster</CardTitle>

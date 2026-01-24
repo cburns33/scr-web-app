@@ -309,19 +309,21 @@ function App() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="space-y-6">
-            <AddPlayerForm
-              onAdd={handleAddPlayer}
-              nameOptions={nameOptions}
-              players={players}
-              disabled={!selectedClub}
-              undoDraft={undoDraft}
-              onUndoConsumed={() => setUndoDraft(null)}
-              theme={clubTheme}
-            />
-            <div className="bg-blue-50 p-4 rounded-lg text-sm text-blue-800 border border-blue-100">
-              <h4 className="font-semibold mb-2">Math Engine Rules</h4>
+        <div className="space-y-4">
+          <AddPlayerForm
+            onAdd={handleAddPlayer}
+            nameOptions={nameOptions}
+            players={players}
+            disabled={!selectedClub}
+            undoDraft={undoDraft}
+            onUndoConsumed={() => setUndoDraft(null)}
+            theme={clubTheme}
+          />
+          <details className="rounded-lg border border-slate-200 bg-white">
+            <summary className="cursor-pointer select-none px-4 py-3 text-sm font-semibold text-slate-700">
+              Math Engine Rules
+            </summary>
+            <div className="border-t border-slate-200 px-4 pb-4 pt-3 text-sm text-slate-600">
               <ul className="list-disc pl-4 space-y-1">
                 <li>SCR = Squad Costs / (Revenue + Profit)</li>
                 <li>Green Threshold: 85%</li>
@@ -329,32 +331,31 @@ function App() {
                 <li>Amortization capped at 5 years</li>
               </ul>
             </div>
-          </div>
-
-          <div className="lg:col-span-2">
-            {selectedClub ? (
-              <PlayerTable
-                players={filteredPlayers}
-                onSell={handleSellPlayer}
-                onOpenLineup={() => setIsLineupOpen(true)}
-                lineupDisabled={!selectedClub}
-                theme={clubTheme}
-                onUndoNew={(player) => {
-                  setPlayers(prev => prev.filter(p => p.id !== player.id));
-                  setUndoDraft({
-                    name: player.name,
-                    weeklyWage: player.weeklyWage,
-                    transferFee: player.transferFee,
-                    contractYears: player.contractYears
-                  });
-                }}
-              />
-            ) : (
-              <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-500">
-                Select a club to view its roster.
-              </div>
-            )}
-          </div>
+          </details>
+        </div>
+        <div>
+          {selectedClub ? (
+            <PlayerTable
+              players={filteredPlayers}
+              onSell={handleSellPlayer}
+              onOpenLineup={() => setIsLineupOpen(true)}
+              lineupDisabled={!selectedClub}
+              theme={clubTheme}
+              onUndoNew={(player) => {
+                setPlayers(prev => prev.filter(p => p.id !== player.id));
+                setUndoDraft({
+                  name: player.name,
+                  weeklyWage: player.weeklyWage,
+                  transferFee: player.transferFee,
+                  contractYears: player.contractYears
+                });
+              }}
+            />
+          ) : (
+            <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-500">
+              Select a club to view its roster.
+            </div>
+          )}
         </div>
 
         {isLineupOpen && selectedClub && (
@@ -508,7 +509,7 @@ function App() {
                                     {positionLabel}
                                   </div>
                                   <div className="w-16 truncate text-[11px] font-medium text-slate-700">
-                                    <span className="rounded-full bg-slate-900/45 px-2 py-0.5 text-[10px] font-semibold text-white">
+                                    <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-slate-800">
                                       {lastName}
                                     </span>
                                   </div>
